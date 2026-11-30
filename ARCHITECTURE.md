@@ -1,7 +1,7 @@
 # otp-react-redux (MnDOT) — architecture
 
 System-level architecture (OTP, deployer, hub, TDS, AWS, promotion):
-[`mndot-otp-v2-docker/ARCHITECTURE.md`](https://github.com/camsys/mndot-otp-v2-docker/blob/main/ARCHITECTURE.md).
+[`mndot-otp-v2-docker/ARCHITECTURE.md`](https://github.com/camsys/mndot-otp-v2-docker/blob/main/ARCHITECTURE.md) (CamSys internal).
 
 ## What this repo is
 
@@ -22,15 +22,15 @@ i18n/                translations
 
 ## How MnDOT customises it
 
-All MnDOT-specific files live in **`mndot-otp-v2-docker/frontend/`**, not here:
+All MnDOT-specific files live in **`mndot-otp-v2-docker/frontend/`** (CamSys internal), not here:
 
 | File there | Becomes | Controls |
 |---|---|---|
-| `config.yml` | `example-config.yml` | Title, OTP API host (`otpv2-mndot-<env>`), map base layers (MapTiler key), geocoder (ArcGIS key), modes, menu items |
+| `config.yml` | `example-config.yml` | Title, OTP API host, map base layers, geocoder, modes, menu items |
 | `config.js` | `lib/config.js` | Custom panels/icons (`DefaultMainPanel`, `LineItinerary`, …) and menu links (feedback form, booking management) |
 | `style.css` | `example.css` | MnDOT colours and header |
 
-Jenkins (`mndot-otp-v2-<env>`, stage "Build Frontend Image") checks out the branch for the env, then the
+The Jenkins deployment job checks out the branch for the env, then the
 tag for QA and prod, copies those three files in, and runs `yarn install --force && yarn build` on Node
 18.12.1. `dist/` is tarred into the OTP frontend image, and OTP serves it with
 `--clientFiles /var/otp/ui/dist --clientPath /`. In production the UI and OTP are the **same container**,

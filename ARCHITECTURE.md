@@ -12,7 +12,7 @@ and renders the trip planner. It's built with **craco** (Create React App + over
 ```
 lib/                 the app: actions/, reducers/, components/, util/
 lib/config.js        JS-level customisation hook (MnDOT replaces it at build time)
-example.js / app.js  entry point that mounts the app
+lib/main.js          entry point (set in craco.config.js): creates the Redux store, mounts lib/app.js
 example-config.yml   YAML config (MnDOT replaces it at build time)
 example.css          site CSS (MnDOT replaces it at build time)
 craco.config.js      reads YAML_CONFIG / CUSTOM_CSS / JS_CONFIG / HTML_FILE env vars;
